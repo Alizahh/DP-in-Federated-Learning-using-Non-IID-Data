@@ -1,0 +1,27 @@
+1. CLIPPING ONLY (C = 1.0, no noise) vs DP-SGD with the same norm
+   drops in percentage points against the no-DP run with the same alpha and seed; mean over seeds
+alpha  clip-only   DP e=8   DP e=4   DP e=1  worst10 clip  worst10 DP4  spread clip  spread DP4  clipped clip  clipped DP4
+  iid       17.9     18.0     18.1     18.5          19.9         19.8          2.0         2.1          83.7         83.9
+  1.0       17.9     17.6     17.6     18.1          22.4         22.3          7.1         6.9          78.3         78.2
+  0.5       19.2     19.0     18.9     19.2          30.7         30.3         11.5        11.4          71.5         71.5
+  0.1       21.2     21.6     21.7     22.2          30.5         32.6         17.3        18.0          49.8         49.8
+
+   per-class drop of the global model, clipping only vs DP e=4 (mean over seeds)
+   alpha iid: Spearman rho over classes = 1.00
+   T-shirt: 7/7  Trouser: 8/8  Pullover: 31/31  Dress: 18/19  Coat: 21/23  Sandal: 20/19  Shirt: 49/49  Sneaker: 12/13  Bag: 9/9  Ankle boot: 4/3
+   alpha 0.1: Spearman rho over classes = 0.99
+   T-shirt: 30/30  Trouser: 17/20  Pullover: 36/36  Dress: 24/20  Coat: 17/22  Sandal: 36/36  Shirt: 28/29  Sneaker: 5/5  Bag: 15/15  Ankle boot: 3/3
+
+2. CLIPPING SEVERITY: mean clipping factor min(1, C/||g||), rare / common classes
+   (1.0 = not cut, 0.2 = cut to 20 % of its length on average)
+  iid  clip only: factor 0.26 / 0.28, clip rate 84.5 / 83.0 %  DP e=4: factor 0.26 / 0.28, clip rate 84.7 / 83.1 %
+  1.0  clip only: factor 0.20 / 0.37, clip rate 88.1 / 74.3 %  DP e=4: factor 0.20 / 0.37, clip rate 88.1 / 74.2 %
+  0.5  clip only: factor 0.16 / 0.44, clip rate 91.0 / 66.4 %  DP e=4: factor 0.16 / 0.44, clip rate 91.0 / 66.4 %
+  0.1  clip only: factor 0.11 / 0.64, clip rate 93.9 / 45.0 %  DP e=4: factor 0.11 / 0.63, clip rate 94.0 / 45.1 %
+   reproducibility: severity repeats vs original e=4 runs, max difference in global accuracy = 0.00 pp
+
+3. CLIP RATE / SEVERITY vs CLASS DROP, controlled for class difficulty (e = 4)
+   class difficulty = global accuracy of the class without DP; partial Spearman correlation
+   n = 1857 client-class pairs
+   clip rate              raw rho = 0.45   controlled = 0.15 (p = 1.1e-10)   non-IID controlled = 0.09   mean within-class rho = 0.04
+   severity (1 - factor)  raw rho = 0.39   controlled = 0.10 (p = 3.0e-05)   non-IID controlled = 0.05   mean within-class rho = -0.01

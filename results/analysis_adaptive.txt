@@ -1,0 +1,112 @@
+RQ4: FIXED C = 1.0 vs ADAPTIVE QUANTILE CLIPPING  (mean over seeds [0, 1, 2]; accuracy in %, drops in points)
+settings: fixed = fixed C = 1.0; median = adaptive, median (γ = 0.5); q0.9 = adaptive, γ = 0.9
+alpha eps setting  clipped  global   drop  worst10  w-drop  spread  drop std  max drop  clip rare  clip comm  final C median (min-max)  eps spent  collapsed
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+  iid   8   fixed    83.7%    67.9   18.0     64.8    19.8     2.0       1.9      22.6      84.6%      82.9%                      1.00       8.00        0/3
+  iid   8  median    51.1%    76.1    9.8     73.3    11.2     1.9       1.4      12.8      52.7%      49.7%          0.97 (0.73-1.57)       8.00        0/3
+  iid   8    q0.9    13.6%    10.0   75.9      7.4    77.2     1.4       2.0      81.3      14.4%      13.0%          6.26 (5.90-6.64)       8.00        3/3
+  iid   4   fixed    83.9%    67.8   18.1     64.7    19.8     2.1       1.9      22.5      84.7%      83.1%                      1.00       3.99        0/3
+  iid   4  median    52.7%    10.5   75.4      7.8    76.7     1.4       1.7      80.1      53.4%      52.0%          7.91 (7.53-8.40)       3.99        3/3
+  iid   1   fixed    84.8%    67.4   18.5     64.0    20.6     2.2       2.1      23.4      85.7%      84.0%                      1.00       0.99        0/3
+  iid   1  median    61.3%    10.0   75.9      8.1    76.4     1.2       1.9      80.6      61.7%      60.9%       68.09 (61.38-76.29)       0.99        3/3
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+  1.0   8   fixed    78.2%    67.5   17.6     55.0    22.1     6.9       3.3      23.9      88.1%      74.1%                      1.00       8.00        0/3
+  1.0   8  median    51.4%    75.0   10.1     63.1    13.9     6.4       3.3      17.1      64.6%      46.0%          0.62 (0.20-9.57)       8.00        0/3
+  1.0   8    q0.9    13.8%    10.0   75.1      1.9    75.2     6.9       7.5      89.8      25.6%       9.1%         9.66 (8.92-10.95)       8.00        3/3
+  1.0   4   fixed    78.2%    67.4   17.6     54.8    22.3     6.9       3.3      24.2      88.1%      74.2%                      1.00       4.00        0/3
+  1.0   4  median    52.4%    32.1   53.0     23.0    54.1     6.6       6.4      66.5      77.3%      42.2%          6.33 (3.51-7.41)       4.00        2/3
+  1.0   1   fixed    79.1%    66.9   18.1     53.9    23.1     7.4       3.6      25.0      88.9%      75.1%                      1.00       1.00        0/3
+  1.0   1  median    57.2%    10.0   75.1      1.4    75.7     7.2       8.0      90.5      64.8%      54.2%       54.39 (45.48-61.84)       1.00        3/3
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0.5   8   fixed    71.5%    66.0   19.0     44.1    30.3    11.4       7.2      36.4      91.0%      66.4%                      1.00       8.00        0/3
+  0.5   8  median    51.3%    73.2   11.8     54.9    19.5     8.8       4.4      24.0      75.1%      45.0%          0.58 (0.14-6.93)       8.00        0/3
+  0.5   8    q0.9    13.0%    10.0   75.0      0.2    74.2    11.1      12.2      92.4      27.0%       9.3%          6.88 (6.41-8.21)       8.00        3/3
+  0.5   4   fixed    71.5%    66.1   18.9     44.1    30.3    11.4       7.3      36.5      91.0%      66.4%                      1.00       4.00        0/3
+  0.5   4  median    53.1%    10.0   75.0      0.2    74.3     7.7       9.9      92.4      85.2%      44.6%        8.78 (4.48-340.54)       4.00        3/3
+  0.5   1   fixed    72.3%    65.8   19.2     43.0    31.4    11.7       7.8      38.6      91.6%      67.2%                      1.00       1.00        0/3
+  0.5   1  median    55.7%    10.3   74.7      0.1    74.4    11.8      13.4      93.1      67.9%      52.5%       25.22 (22.63-27.92)       1.00        3/3
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0.1   8   fixed    49.8%    60.4   21.6     32.5    32.2    17.9      11.9      46.0      93.9%      45.1%                      1.00       8.00        0/3
+  0.1   8  median    51.0%    67.5   14.4     41.6    23.2    14.0       9.3      38.6      88.0%      47.0%         0.33 (0.04-23.62)       8.00        0/3
+  0.1   8    q0.9    13.8%    10.0   72.0      0.0    64.7    23.1      24.5      95.7      48.7%      10.1%       13.99 (2.62-671.71)       8.00        3/3
+  0.1   4   fixed    49.8%    60.3   21.7     32.2    32.6    18.0      12.0      46.0      94.0%      45.1%                      1.00       4.00        0/3
+  0.1   4  median    51.6%    38.3   43.6      6.2    58.6    17.9      19.7      84.5      89.1%      47.5%        2.12 (0.24-692.59)       4.00        0/3
+  0.1   1   fixed    50.1%    59.8   22.2     31.8    32.9    17.1      12.1      45.7      94.4%      45.4%                      1.00       1.00        0/3
+  0.1   1  median    53.7%    22.2   59.8      8.3    56.4     8.5      11.0      83.9      82.5%      50.7%      34.34 (2.18-1000.00)       1.00        1/3
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+collapsed = runs whose final global accuracy is below 15% (training diverged to chance level)
+
+DOSE-RESPONSE AT eps = 8: does clipping less shrink the gap between clients?
+alpha setting  clipped  global drop  worst-10% drop  std of client drops  clip rare / common  collapsed
+  iid   fixed    83.7%         18.0            19.8                  1.9     84.6% / 82.9%        0/3
+  iid  median    51.1%          9.8            11.2                  1.4     52.7% / 49.7%        0/3
+  iid    q0.9    13.6%         75.9            77.2                  2.0     14.4% / 13.0%        3/3
+  1.0   fixed    78.2%         17.6            22.1                  3.3     88.1% / 74.1%        0/3
+  1.0  median    51.4%         10.1            13.9                  3.3     64.6% / 46.0%        0/3
+  1.0    q0.9    13.8%         75.1            75.2                  7.5     25.6% /  9.1%        3/3
+  0.5   fixed    71.5%         19.0            30.3                  7.2     91.0% / 66.4%        0/3
+  0.5  median    51.3%         11.8            19.5                  4.4     75.1% / 45.0%        0/3
+  0.5    q0.9    13.0%         75.0            74.2                 12.2     27.0% /  9.3%        3/3
+  0.1   fixed    49.8%         21.6            32.2                 11.9     93.9% / 45.1%        0/3
+  0.1  median    51.0%         14.4            23.2                  9.3     88.0% / 47.0%        0/3
+  0.1    q0.9    13.8%         72.0            64.7                 24.5     48.7% / 10.1%        3/3
+
+DOSE-RESPONSE AT eps = 4: does clipping less shrink the gap between clients?
+alpha setting  clipped  global drop  worst-10% drop  std of client drops  clip rare / common  collapsed
+  iid   fixed    83.9%         18.1            19.8                  1.9     84.7% / 83.1%        0/3
+  iid  median    52.7%         75.4            76.7                  1.7     53.4% / 52.0%        3/3
+  1.0   fixed    78.2%         17.6            22.3                  3.3     88.1% / 74.2%        0/3
+  1.0  median    52.4%         53.0            54.1                  6.4     77.3% / 42.2%        2/3
+  0.5   fixed    71.5%         18.9            30.3                  7.3     91.0% / 66.4%        0/3
+  0.5  median    53.1%         75.0            74.3                  9.9     85.2% / 44.6%        3/3
+  0.1   fixed    49.8%         21.7            32.6                 12.0     94.0% / 45.1%        0/3
+  0.1  median    51.6%         43.6            58.6                 19.7     89.1% / 47.5%        0/3
+
+Does the privacy level matter now? Global drop at eps = 8 vs eps = 1:
+  iid   fixed:  18.0 ->  18.5  (difference +0.5)
+  iid  median:   9.8 ->  75.9  (difference +66.1)
+  1.0   fixed:  17.6 ->  18.1  (difference +0.5)
+  1.0  median:  10.1 ->  75.1  (difference +65.0)
+  0.5   fixed:  19.0 ->  19.2  (difference +0.2)
+  0.5  median:  11.8 ->  74.7  (difference +62.9)
+  0.1   fixed:  21.6 ->  22.2  (difference +0.6)
+  0.1  median:  14.4 ->  59.8  (difference +45.3)
+
+Per-client drops at eps = 8 (all alphas and seeds pooled):
+  fixed C = 1.0: n = 240, mean drop = 19.3, std = 7.4, skew vs drop rho = -0.01 (p = 9.1e-01)
+      skew  0-20 %: n =  61, mean drop =  18.8, std of drop =  2.0
+      skew 20-40 %: n =  68, mean drop =  17.8, std of drop =  4.1
+      skew 40-60 %: n =  58, mean drop =  20.9, std of drop =  8.2
+      skew 60-100%: n =  53, mean drop =  20.0, std of drop = 12.0
+  adaptive, median (γ = 0.5): n = 240, mean drop = 11.7, std = 6.2, skew vs drop rho = 0.23 (p = 3.7e-04)
+      skew  0-20 %: n =  61, mean drop =   9.9, std of drop =  1.5
+      skew 20-40 %: n =  68, mean drop =   9.9, std of drop =  3.0
+      skew 40-60 %: n =  58, mean drop =  12.3, std of drop =  4.9
+      skew 60-100%: n =  53, mean drop =  15.3, std of drop = 10.5
+  adaptive, γ = 0.9: n = 240, mean drop = 75.6, std = 14.5, skew vs drop rho = 0.20 (p = 2.2e-03)
+      skew  0-20 %: n =  61, mean drop =  76.7, std of drop =  2.0
+      skew 20-40 %: n =  68, mean drop =  75.6, std of drop =  7.2
+      skew 40-60 %: n =  58, mean drop =  77.3, std of drop = 11.7
+      skew 60-100%: n =  53, mean drop =  72.6, std of drop = 26.8
+  spread of client drops, fixed vs median: std 7.4 vs 6.2 (Levene p = 5.1e-03)
+  spread of client drops, fixed vs q0.9: std 7.4 vs 14.5 (Levene p = 2.4e-04)
+  RQ3 mechanism (eps = 8): clip rate of a class on a client vs its accuracy drop
+    fixed C = 1.0: n pairs = 1857, rho = 0.46 (p = 1.4e-95)
+    adaptive, median (γ = 0.5): n pairs = 1857, rho = 0.38 (p = 1.7e-63)
+    adaptive, γ = 0.9: n pairs = 1857, rho = 0.10 (p = 2.2e-05)
+
+Per-client drops at eps = 4 (all alphas and seeds pooled):
+  fixed C = 1.0: n = 240, mean drop = 19.3, std = 7.5, skew vs drop rho = -0.01 (p = 9.3e-01)
+      skew  0-20 %: n =  61, mean drop =  18.7, std of drop =  2.1
+      skew 20-40 %: n =  68, mean drop =  17.8, std of drop =  4.1
+      skew 40-60 %: n =  58, mean drop =  20.9, std of drop =  8.4
+      skew 60-100%: n =  53, mean drop =  20.0, std of drop = 12.1
+  adaptive, median (γ = 0.5): n = 240, mean drop = 63.1, std = 24.8, skew vs drop rho = -0.25 (p = 1.2e-04)
+      skew  0-20 %: n =  61, mean drop =  75.9, std of drop =  2.3
+      skew 20-40 %: n =  68, mean drop =  59.5, std of drop = 28.9
+      skew 40-60 %: n =  58, mean drop =  66.7, std of drop = 24.2
+      skew 60-100%: n =  53, mean drop =  49.0, std of drop = 25.2
+  spread of client drops, fixed vs median: std 7.5 vs 24.8 (Levene p = 1.5e-15)
+  RQ3 mechanism (eps = 4): clip rate of a class on a client vs its accuracy drop
+    fixed C = 1.0: n pairs = 1857, rho = 0.45 (p = 1.6e-93)
+    adaptive, median (γ = 0.5): n pairs = 1857, rho = 0.00 (p = 8.3e-01)

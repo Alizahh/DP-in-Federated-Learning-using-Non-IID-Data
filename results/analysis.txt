@@ -1,0 +1,79 @@
+RUNS FOUND: 48  (seeds: [0, 1, 2])
+
+RQ1: SEED AVERAGES (mean ± std over seeds; accuracy in %, drop in points)
+alpha  eps   skew       global    worst-10%      spread  drop vs no-DP  clip rare clip common
+---------------------------------------------------------------------------------------------
+  iid  inf   2.5%   85.9 ± 0.2   84.6 ± 0.5   1.2 ± 0.2              -          -           -
+  iid    8   2.5%   67.9 ± 0.3   64.8 ± 0.5   2.0 ± 0.4     18.0 ± 0.1      84.6%       82.9%
+  iid    4   2.5%   67.8 ± 0.3   64.7 ± 0.5   2.1 ± 0.4     18.1 ± 0.1      84.7%       83.1%
+  iid    1   2.5%   67.4 ± 0.1   64.0 ± 0.5   2.2 ± 0.4     18.5 ± 0.0      85.7%       84.0%
+---------------------------------------------------------------------------------------------
+  1.0  inf  34.3%   85.1 ± 0.7   77.1 ± 1.6   4.4 ± 0.5              -          -           -
+  1.0    8  34.3%   67.5 ± 0.3   55.0 ± 2.5   6.9 ± 1.1     17.6 ± 0.4      88.1%       74.1%
+  1.0    4  34.3%   67.4 ± 0.4   54.8 ± 2.5   6.9 ± 1.1     17.6 ± 0.3      88.1%       74.2%
+  1.0    1  34.3%   66.9 ± 0.2   53.9 ± 2.3   7.4 ± 1.0     18.1 ± 0.6      88.9%       75.1%
+---------------------------------------------------------------------------------------------
+  0.5  inf  44.6%   85.0 ± 0.2   74.4 ± 1.8   5.5 ± 0.6              -          -           -
+  0.5    8  44.6%   66.0 ± 0.2   44.1 ± 6.0  11.4 ± 2.1     19.0 ± 0.3      91.0%       66.4%
+  0.5    4  44.6%   66.1 ± 0.2   44.1 ± 5.9  11.4 ± 2.1     18.9 ± 0.3      91.0%       66.4%
+  0.5    1  44.6%   65.8 ± 0.3   43.0 ± 5.4  11.7 ± 2.0     19.2 ± 0.5      91.6%       67.2%
+---------------------------------------------------------------------------------------------
+  0.1  inf  70.1%   82.0 ± 2.7   64.7 ± 0.9   9.3 ± 0.7              -          -           -
+  0.1    8  70.1%   60.4 ± 3.2   32.5 ± 3.8  17.9 ± 1.1     21.6 ± 1.2      93.9%       45.1%
+  0.1    4  70.1%   60.3 ± 3.5   32.2 ± 4.2  18.0 ± 1.2     21.7 ± 1.4      94.0%       45.1%
+  0.1    1  70.1%   59.8 ± 3.8   31.8 ± 1.3  17.1 ± 2.4     22.2 ± 1.9      94.4%       45.4%
+---------------------------------------------------------------------------------------------
+
+RQ2: PER-CLIENT ACCURACY DROP vs CLIENT SKEW
+Each client compared with itself: accuracy without DP minus accuracy with DP (same alpha, same seed, same split).
+ eps n clients  Spearman rho   p-value  slope (pts per 10% skew)
+   8       240         -0.01   9.1e-01                      0.25
+   4       240         -0.01   9.3e-01                      0.27
+   1       240          0.01   8.4e-01                      0.37
+
+Mean per-client drop by skew band (eps = 4, all alphas and seeds pooled):
+  skew  0-20 %: n =  61, mean drop =  18.7 pts, worst drop =  24.5
+  skew 20-40 %: n =  68, mean drop =  17.8 pts, worst drop =  37.1
+  skew 40-60 %: n =  58, mean drop =  20.9 pts, worst drop =  41.3
+  skew 60-80 %: n =  44, mean drop =  20.2 pts, worst drop =  47.9
+  skew 80-100%: n =   9, mean drop =  19.4 pts, worst drop =  43.1
+
+Within each alpha (eps = 4, seeds pooled): does skew still predict the drop?
+  alpha iid: n = 60, rho =  0.11, p = 4.2e-01, mean drop =  18.8, max drop =  24.5
+  alpha 1.0: n = 60, rho =  0.10, p = 4.6e-01, mean drop =  17.4, max drop =  26.1
+  alpha 0.5: n = 60, rho = -0.00, p = 9.7e-01, mean drop =  20.2, max drop =  41.3
+  alpha 0.1: n = 60, rho = -0.14, p = 2.7e-01, mean drop =  20.8, max drop =  47.9
+
+RQ2b: WHAT DOES PREDICT A CLIENT'S DROP? (eps = 4)
+  Client accuracy without DP vs its drop:           rho = -0.46, p = 5.5e-14  (clients that were already weak lose more)
+  Drop expected from class mix vs actual drop:      r   =  0.95, p = 4.6e-125
+    (expected drop = sum over classes of: client's share of class x global accuracy drop of that class)
+  Spread of client drops by skew band:
+    skew  0-20 %: n =  61, mean drop =  18.7, std of drop =  2.1
+    skew 20-40 %: n =  68, mean drop =  17.8, std of drop =  4.1
+    skew 40-60 %: n =  58, mean drop =  20.9, std of drop =  8.4
+    skew 60-100%: n =  53, mean drop =  20.0, std of drop = 12.1
+    Levene test, skew <20% vs >=60%: p = 4.3e-14
+  Global per-class accuracy drop (points, mean over seeds):
+    iid: T-shirt 7  Trouser 8  Pullover 31  Dress 19  Coat 23  Sandal 19  Shirt 49  Sneaker 13  Bag 9  Ankle boot 3
+    1.0: T-shirt 11  Trouser 7  Pullover 30  Dress 18  Coat 20  Sandal 22  Shirt 42  Sneaker 10  Bag 12  Ankle boot 4
+    0.5: T-shirt 11  Trouser 8  Pullover 45  Dress 22  Coat 17  Sandal 22  Shirt 38  Sneaker 10  Bag 12  Ankle boot 4
+    0.1: T-shirt 30  Trouser 20  Pullover 36  Dress 20  Coat 22  Sandal 36  Shirt 29  Sneaker 5  Bag 15  Ankle boot 3
+  alpha = 0.1: mean client drop by the client's main class:
+    Sandal     n =  6, mean drop =  37.2
+    Shirt      n =  5, mean drop =  28.2
+    Pullover   n =  5, mean drop =  26.8
+    T-shirt    n =  8, mean drop =  24.7
+    Trouser    n =  5, mean drop =  21.9
+    Coat       n =  4, mean drop =  18.4
+    Dress      n =  9, mean drop =  17.3
+    Bag        n =  8, mean drop =  15.5
+    Sneaker    n =  4, mean drop =   9.9
+    Ankle boot n =  6, mean drop =   8.1
+
+RQ3: CLIPPING RATE vs ACCURACY DROP, per (client, class)
+For every client and class: clip rate of that class on that client (with DP) vs the client's accuracy drop on that class.
+ eps  n pairs  rho(clip, drop)   p-value  rho(class share, clip)
+   8     1857             0.46   1.4e-95                   -0.41
+   4     1857             0.45   1.6e-93                   -0.41
+   1     1857             0.44   1.3e-86                   -0.42

@@ -1,0 +1,7 @@
+data/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+test_adaptive/
+test_review/
